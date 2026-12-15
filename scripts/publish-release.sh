@@ -4,6 +4,7 @@ set -euo pipefail
 tag=${1:?Pass a Git tag}
 version=${2:?Pass an ISO version}
 output=${3:?Pass the build output directory}
+repository=${GITHUB_REPOSITORY:-${GH_REPO:?Set GH_REPO to the release repository}}
 revision=$(cat "$(dirname "$0")/../echo-upstream.lock")
 cd "$output"
 
@@ -12,8 +13,8 @@ mv filesystem.packages "$image.packages"
 sha256sum --check "$image.sha256"
 assets=("$image.sha256" "$image.packages" serial.log)
 
-if (( $(stat -c '%s' "$image") >= 2147483648 )); then
-    split -b 1900M -d -a 3 "$image" "$image.part-"
+if (( $(wc -c <"$image") >= 2147483648 )); then
+    split -b 1992294400 -d -a 3 "$image" "$image.part-"
     parts=("$image".part-*)
     cat "${parts[@]}" | sha256sum | awk -v image="$image" '{print $1 "  " image}' >reassembled.sha256
     cmp "$image.sha256" reassembled.sha256
@@ -42,6 +43,6 @@ $commands
 Echo source revision \`$revision\`. The repository documentation records
 the ARM64 package differences and VM setup.
 EOF_NOTES
-gh release create "$tag" "${assets[@]}" --verify-tag --draft \
+gh release create "$tag" --repo "$repository" "${assets[@]}" --verify-tag --draft \
     --title "Parrot HTB ARM64 $version" --notes-file release-notes.md
-gh release edit "$tag" --draft=false
+gh release edit "$tag" --repo "$repository" --draft=false
