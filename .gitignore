@@ -37,3 +37,6 @@ simple-cdd/profiles/parrot.downloads
 .lock
 .stage
 prepare.log
+
+# Echo ARM64 build outputs
+/dist/

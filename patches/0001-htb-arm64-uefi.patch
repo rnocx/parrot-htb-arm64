@@ -1,0 +1,12 @@
+--- a/auto/config
++++ b/auto/config
+@@ -62,2 +62,9 @@
+ [ -z "$ISO_VERSION" ] || sed -i "s/ISO_VERSION/$ISO_VERSION/g" config/bootloaders/grub-pc/live-theme/theme.txt
++# Keep the themed GRUB menu and enable unattended UEFI boot on ARM VMs.
++if [ "$arch/$variant" = arm64/spin-htb ]; then
++    lb_opts+=(--memtest none)
++    grub=config/bootloaders/grub-pc/grub.cfg
++    sed -i '/^set default=0$/a set timeout=5' "$grub"
++    sed -i '/noautomount noeject$/s/$/ console=tty0 console=ttyAMA0,115200 systemd.show_status=1/' "$grub"
++fi
+ [ -z "$variant" ] || sed -i "s/ISO_TITLE/Parrot $variant/g" config/includes.binary/isolinux/menu.cfg
