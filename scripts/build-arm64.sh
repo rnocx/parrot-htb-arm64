@@ -3,8 +3,9 @@ set -euo pipefail
 
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 version=${1:?Usage: scripts/build-arm64.sh VERSION [OUTPUT_DIRECTORY]}
-if [[ ! $version =~ ^[0-9][0-9A-Za-z.-]{0,35}$ ]]; then
-    echo "Use a version of up to 36 letters, digits, dots and hyphens, starting with a digit." >&2
+# The upstream "Parrot spin-htb " prefix consumes 16 of ISO9660's 32 bytes.
+if [[ ! $version =~ ^[0-9][0-9A-Za-z.-]{0,15}$ ]]; then
+    echo "Use a version of up to 16 letters, digits, dots and hyphens, starting with a digit." >&2
     exit 1
 fi
 

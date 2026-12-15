@@ -17,7 +17,9 @@ operations.
 scripts/build-arm64.sh 7.5-arm64.1
 ```
 
-The version controls the output filename. The optional second argument sets the
+The version controls the output filename and ISO volume label. Use up to 16
+ASCII letters, digits, dots and hyphens, starting with a digit. The optional
+second argument sets the
 output directory, which defaults to `dist/`. The builder verifies the El Torito
 UEFI entry, AArch64 EFI executable, GRUB menu and installed-package manifest,
 then boots the ISO with AArch64 UEFI in QEMU and checks the guest serial output.
